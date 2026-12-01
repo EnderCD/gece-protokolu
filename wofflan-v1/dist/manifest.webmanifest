@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Gece Protokolü — Nexus Security",
+  "short_name": "Gece Protokolü",
+  "description": "If ve for döngülerini öğreten, cihazda çalışan siber güvenlik simülasyonu.",
+  "lang": "tr-TR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090a0c",
+  "theme_color": "#111216",
+  "icons": [
+    { "src": "./assets/nexus-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
