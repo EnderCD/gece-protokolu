@@ -1,20 +1,21 @@
 # Gece Protokolü
 
-Ortaokul öğrencilerinin `if` ve `for` yapılarını öğrenmesi için hazırlanmış, kurgusal bir siber güvenlik oyunu.
+Ortaokul öğrencileri için yerel bir siber güvenlik ve kodlama oyunu. Vardiya boyunca `if`, `else if`, `else` ve `for` yapıları kullanılır.
 
 ## Oyunu açma
 
-`index.html` dosyasını güncel bir tarayıcıda açın. Kurulum, internet bağlantısı, hesap, sunucu veya veritabanı gerekmez. Dosya mobil ve tablet ekranlarına uyum sağlar. Tek dosyalık `index.html`, bütün stil ve oyun kodunu içerir; paylaşmak için bu dosya yeterlidir.
+`index.html` dosyasını güncel bir tarayıcıda açın. Oyun mobil ve tablet ekranlarına uyum sağlar ve telefon arayüzünü taklit eder. Tam PWA kurulumu ve çevrimdışı önbellek için siteyi HTTPS veya `localhost` üzerinden açın; `file://` ile açıldığında tarayıcı service worker çalıştırmadığı için uygulama yükleme/çevrimdışı PWA özellikleri etkinleşmez.
 
-Kullanıcı adı, öğrenci numarası, oyun ilerlemesi, coinler, taslaklar ve araçlar yalnızca kullanılan tarayıcının yerel depolamasında tutulur. Her tarayıcının ve cihazın kayıtları ayrıdır. Tarayıcı verilerini temizlemek veya görev dosyasındaki veri silme düğmesini kullanmak kayıtları siler. Başka bir cihaza kendiliğinden aktarılmazlar.
+Kullanıcı adı, öğrenci numarası ve ilerleme tarayıcıda saklanır. Ayarlar’dan kayıtları iki onayla sıfırlayabilir veya eğitim ölçümlerini JSON olarak indirebilirsin. Eğitim dosyası ad ve okul numarası içermez. Deneme sayılarını, süreleri, hatalı blok seçimlerini, ipuçlarını ve mesaj kararlarını içerir.
 
 ## Oynanış
 
-- 1–5. görevlerde blokları sürükleyip bırakın. Dokunmatik cihazlarda bloklara dokunarak da yerleştirebilirsiniz.
-- 6–10. görevlerde kodu yazarak farklı testlerden geçirin.
-- İlk kez tamamlanan her görev 60 coin verir. Coinlerle araçların kilidi açılır; araçlar simülasyon günlüğüne bilgi ekler.
-- Görevlerin ve FBI bildiriminin tamamı kurgusaldır. Gerçek ağlara, sistemlere veya kurumlara bağlantı kurulmaz.
+- N.O.V.A.’nın kısa eğitimini bitir. Telefon ön planda 10 saniye kalınca Nexus’tan alarm gelir.
+- Nexus’ta varlıkları ve trafik kayıtlarını incele. İlk dalgada tek bir adı filtrele. Zinstagram’daki çevrimdışı mola kartlarının ardından numaralı botları bir döngüyle ayır.
+- Nexus’un iç oturumlarını incele. Şüpheli mesajı bildir veya süreli mini oyunu tamamla. Resmi mesajdaki kodu Dosyalar ile karşılaştır, ardından iz takibinde üç kurgusal kayıt katmanını çöz.
+- Kod bloklarını sürükleyebilir veya dokunarak yerleştirebilirsin. Ek kodlama atölyesinin ileri görevlerinde yazma seçeneği de var. İlk görev tamamlamaları coin kazandırır.
+- Terminal, IP Bulucu, Brute Force ve finaldeki ihbar oyun verileriyle çalışır. Ses efektlerini Ayarlar’dan açabilirsin.
 
 ## Geliştirme
 
-Kaynak dosyalar `dist` klasöründedir. Değişikliklerden sonra tek dosyalık sürümü güncellemek için `node build.js` çalıştırılabilir. Oyun mantığı `node tests/game.test.js`, oyun akışı ise `node tests/flow.test.js --bundle` ile denetlenebilir. Öğrencinin yazdığı kod genel amaçlı JavaScript olarak çalıştırılmaz; sınırlı bir eğitim yorumlayıcısıyla değerlendirilir.
+Kaynak dosyalar `dist` klasöründedir. Tek HTML sürümünü hazırlamak için `node build.js` çalıştır. Yorumlayıcıyı `node tests/game.test.js`, paketlenmiş oyun akışını `node tests/flow.test.js --bundle` ile doğrula.

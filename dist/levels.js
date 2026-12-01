@@ -73,7 +73,8 @@ window.LEVELS = [
     lessonTitle: 'Kodla karar ver', lesson: 'Bloklarda gördüğün yapı aynı: <code>if (koşul)</code> doğru yolu, <code>else</code> diğer yolu seçer.',
     example: 'if (puan > 50) {\n  gecti();\n} else {\n  tekrarDene();\n}',
     intel: ['100 değeri “100’den büyük” değildir.', 'Komut adlarını ve parantezlerini koru.', 'Kodun farklı istek değerleriyle denenir.'],
-    mode: 'code', initial: 'if ( /* koşulu buraya yaz */ ) {\n  engelle();\n} else {\n  izinVer();\n}',
+    mode: 'blocks', code: 'if ({{0}}) {\n  engelle();\n} else {\n  izinVer();\n}',
+    options: ['istek > 100','istek < 100','istek == 100'], answers: ['istek > 100'],
     hint: 'Paranteze <code>istek &gt; 100</code> yaz. Yorum satırını silebilirsin.',
     success: 'Kuralın farklı trafik değerlerinde doğru çalışıyor. İç ağın ilk savunma hattı hazır.', require: ['if'],
     tests: [
@@ -89,7 +90,8 @@ window.LEVELS = [
     lessonTitle: 'Döngünün sınırı', lesson: '<code>i &lt; 5</code>, <code>i</code> 5’e ulaşana kadar devam eder. Son çalışmada <code>i</code> değeri 4’tür.',
     example: 'for (let i = 0; i < 2; i++) {\n  tara(i);\n}',
     intel: ['İlk kayıt 0 numaralıdır.', 'Beş kayıt: 0, 1, 2, 3, 4.', 'Koşul yanlış olduğunda döngü biter.'],
-    mode: 'code', initial: 'for (let i = 0; i < /* sınırı yaz */; i++) {\n  tara(i);\n}',
+    mode: 'blocks', code: 'for (let i = 0; i < {{0}}; i++) {\n  tara(i);\n}',
+    options: ['4','5','6'], answers: ['5'],
     hint: 'Son taranan değer 4 olmalı. Bu nedenle sınırı <code>5</code> olarak yaz.',
     success: 'Beş kaydı taradın. Aynı şüpheli iz farklı zamanlarda tekrar ortaya çıkıyor.', require: ['for'],
     tests: [{inputs:{},expected:[['tara',0],['tara',1],['tara',2],['tara',3],['tara',4]]}]
@@ -102,7 +104,8 @@ window.LEVELS = [
     lessonTitle: 'Dizi uzunluğu', lesson: '<code>paketler.length</code>, listedeki öğe sayısıdır. Böylece döngü liste büyüse veya küçülse de doğru sınırda durur.',
     example: 'for (let i = 0; i < liste.length; i++) {\n  if (liste[i] > 10) {\n    incele(i);\n  }\n}',
     intel: ['<code>paketler[i]</code> sıradaki değeri verir.', '100 eşik değerdir; 100’ün kendisi engellenmez.', 'Farklı listelerle test yapılır.'],
-    mode: 'code', initial: 'for (let i = 0; i < paketler.length; i++) {\n  if ( /* koşulu yaz */ ) {\n    engelle(i);\n  }\n}',
+    mode: 'blocks', code: 'for (let i = 0; i < paketler.length; i++) {\n  if ({{0}}) {\n    engelle(i);\n  }\n}',
+    options: ['paketler[i] > 100','paketler[i] < 100','paketler[i] == 100'], answers: ['paketler[i] > 100'],
     hint: 'Sıradaki paketi kontrol etmek için <code>paketler[i] &gt; 100</code> kullan.',
     success: 'Şüpheli paketleri ayırdın. İç ağdaki yetkisiz oturumlar daha net görünmeye başladı.', require: ['for','if'],
     tests: [
@@ -119,7 +122,8 @@ window.LEVELS = [
     lessonTitle: 'Dizide metin arama', lesson: 'Listedeki bir metni <code>oturumlar[i] == "yetkisiz"</code> biçiminde karşılaştırabilirsin.',
     example: 'if (renkler[i] == "kirmizi") {\n  isaretle(i);\n}',
     intel: ['Metinlerin etrafındaki tırnaklar önemlidir.', 'Liste uzunluğu her testte değişebilir.', 'Sadece yetkisiz oturumlar karantinaya alınmalı.'],
-    mode: 'code', initial: 'for (let i = 0; i < oturumlar.length; i++) {\n  if ( /* koşulu yaz */ ) {\n    karantinayaAl(i);\n  }\n}',
+    mode: 'blocks', code: 'for (let i = 0; i < oturumlar.length; i++) {\n  if ({{0}}) {\n    karantinayaAl(i);\n  }\n}',
+    options: ['oturumlar[i] == "yetkisiz"','oturumlar[i] == "guvenli"','oturumlar[i] != "yetkisiz"'], answers: ['oturumlar[i] == "yetkisiz"'],
     hint: 'Sıradaki oturumu <code>"yetkisiz"</code> metniyle karşılaştır: <code>oturumlar[i] == "yetkisiz"</code>.',
     success: 'Yetkisiz oturumlar izole edildi. Suç ağına ait kimlik izleri delil dosyasında birleştiriliyor.', require: ['for','if'],
     tests: [
@@ -136,7 +140,8 @@ window.LEVELS = [
     lessonTitle: 'Kanıta göre karar', lesson: '<code>kanitEkle(i)</code> her çağrıldığında <code>kanitSayisi</code> otomatik artar. <code>&gt;=</code>, “büyük veya eşit” demektir.',
     example: 'if (kanitSayisi >= 2) {\n  bildir();\n}',
     intel: ['2 kanıt bildirim için yeterlidir.', '1 veya 0 kanıtta bildirim yapılmaz.', 'Tüm eşleşmeler delil dosyasına eklenmeli.'],
-    mode: 'code', initial: 'for (let i = 0; i < izler.length; i++) {\n  if ( /* eşleşmeyi kontrol et */ ) {\n    kanitEkle(i);\n  }\n}\n\nif ( /* kanıt sayısını kontrol et */ ) {\n  bildir();\n}',
+    mode: 'blocks', code: 'for (let i = 0; i < izler.length; i++) {\n  if ({{0}}) {\n    kanitEkle(i);\n  }\n}\n\nif ({{1}}) {\n  bildir();\n}',
+    options: ['izler[i] == "eslesme"','izler[i] != "eslesme"','kanitSayisi >= 2','kanitSayisi < 2'], answers: ['izler[i] == "eslesme"','kanitSayisi >= 2'],
     hint: 'İlk koşul <code>izler[i] == "eslesme"</code>; ikinci koşul <code>kanitSayisi &gt;= 2</code> olabilir.',
     success: 'Dosya doğrulandı. Suç ağının kimlikleri kurgusal FBI birimine bildirildi ve Nexus kurtarıldı.', require: ['for','if'],
     tests: [
@@ -146,3 +151,9 @@ window.LEVELS = [
     ]
   }
 ];
+
+// Advanced exercises offer an editor as well as their scaffolded block version.
+for (const level of window.LEVELS.slice(5)) {
+  level.mode = 'code';
+  level.initial = level.code.replace(/\{\{\d+\}\}/g, '/* complete this */');
+}
