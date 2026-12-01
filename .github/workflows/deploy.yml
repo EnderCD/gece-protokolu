@@ -15,7 +15,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Verify Version 2
+        run: test -f "VERSİYON 2/index.html"
+
+      - name: Upload Version 2
+        uses: actions/upload-pages-artifact@v4
+        with:
+          name: github-pages
+          path: './VERSİYON 2'
+
   deploy:
+    needs: build
     runs-on: ubuntu-latest
 
     environment:
@@ -23,17 +43,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Version 2
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: './VERSİYON 2'
-
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
