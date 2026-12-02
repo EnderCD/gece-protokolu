@@ -1,4 +1,4 @@
-name: Deploy Gece Protokolu V2
+name: Deploy Robox V1
 
 on:
   push:
@@ -25,14 +25,14 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Verify Version 2
-        run: test -f "VERSİYON 2/index.html"
+      - name: Verify Robox V1
+        run: test -f "RoboxV1/index.html"
 
-      - name: Upload Version 2
+      - name: Upload Robox V1
         uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages
-          path: './VERSİYON 2'
+          path: './RoboxV1'
 
   deploy:
     needs: build
