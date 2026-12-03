@@ -1,4 +1,4 @@
-name: Deploy Robox V1
+name: Deploy Robox V1.5
 
 on:
   push:
@@ -25,14 +25,14 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Verify Robox V1
-        run: test -f "RoboxV1/index.html"
+      - name: Verify Robox V1.5
+        run: test -f "RoboxV1.5 Uptade/index.html"
 
-      - name: Upload Robox V1
+      - name: Upload Robox V1.5
         uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages
-          path: './RoboxV1'
+          path: './RoboxV1.5 Uptade'
 
   deploy:
     needs: build
